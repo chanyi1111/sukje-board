@@ -54,7 +54,7 @@ function toggleChildFor(taskId: string) {
 </script>
 
 <template>
-  <section class="board">
+  <section class="board" :class="character ? `theme-${character.gameId}` : ''">
     <RouterLink to="/" class="back">← 캐릭터 목록</RouterLink>
 
     <p v-if="characters.status === 'loading'" class="state">캐릭터 정보를 불러오는 중…</p>
@@ -120,15 +120,27 @@ function toggleChildFor(taskId: string) {
   text-decoration: none;
   font-size: 0.9rem;
 }
+.back:hover {
+  color: var(--accent-strong);
+}
 .board-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid #e3e6ef;
+  border-left: 6px solid var(--accent);
+  border-radius: 12px;
 }
 .game {
-  margin: 0 0 4px;
-  color: #3b4cca;
-  font-size: 0.85rem;
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.8rem;
   font-weight: 600;
 }
 h1 {
@@ -140,14 +152,16 @@ h1 {
   color: #5b6275;
 }
 .total strong {
-  color: #1f2330;
-  font-size: 1.2rem;
+  color: var(--accent-strong);
+  font-size: 1.4rem;
 }
 h2 {
   display: flex;
   align-items: baseline;
   gap: 10px;
   margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
   font-size: 1rem;
 }
 .next {

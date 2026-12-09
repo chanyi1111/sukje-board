@@ -1,0 +1,27 @@
+/*
+ * 게임별 포인트 색 (배경은 흰색 유지, 포인트에만 색을 씀)
+ * 컴포넌트는 색을 직접 쓰지 않고 var(--accent) 등만 참조한다.
+ * 상위 요소에 .theme-maplestory / .theme-trickcal 클래스를 붙이면 그 안의 색이 바뀐다.
+ */
+:root {
+  --accent: #3b4cca;
+  --accent-strong: #2f3da3;
+  --accent-soft: #eef0fb;
+  --accent-border: #cdd3f3;
+}
+
+/* 메이플스토리: 주황 포인트 */
+.theme-maplestory {
+  --accent: #f08c00;
+  --accent-strong: #d9480f;
+  --accent-soft: #fff4e6;
+  --accent-border: #ffd8a8;
+}
+
+/* 트릭컬 리바이브: 초록 포인트 */
+.theme-trickcal {
+  --accent: #2f9e44;
+  --accent-strong: #2b8a3e;
+  --accent-soft: #ebfbee;
+  --accent-border: #b2f2bb;
+}

@@ -36,6 +36,7 @@ onMounted(() => {
         v-for="group in store.groupedByGame"
         :key="group.game.id"
         class="game-group"
+        :class="`theme-${group.game.id}`"
         :aria-label="group.game.name"
       >
         <template v-if="group.characters.length > 0">
@@ -69,9 +70,19 @@ h2 {
   margin-left: 4px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #e8ebfa;
-  color: #3b4cca;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   font-size: 0.8rem;
+}
+h2::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
 }
 ul {
   display: flex;
