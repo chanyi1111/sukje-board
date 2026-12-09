@@ -2,6 +2,7 @@
 import { computed, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
+import AttendanceCalendar from '@/components/attendance/AttendanceCalendar.vue'
 import BossGroupRow from '@/components/task/BossGroupRow.vue'
 import TaskRow from '@/components/task/TaskRow.vue'
 import { useTaskBoard } from '@/composables/useTaskBoard'
@@ -105,6 +106,8 @@ function toggleChildFor(taskId: string) {
           </ul>
         </section>
       </template>
+
+      <AttendanceCalendar :character="character" />
     </template>
   </section>
 </template>

@@ -6,7 +6,10 @@ import { getGame } from '@/domain/game/games'
 import type { TaskAction } from '@/domain/task/TaskProgress'
 import { FirestoreBossRepository } from '@/infrastructure/firestore/FirestoreBossRepository'
 import { FirestoreCheckRepository } from '@/infrastructure/firestore/FirestoreCheckRepository'
+import { AttendanceRecorder } from '@/services/attendance/AttendanceRecorder'
 import { BossService } from '@/services/boss/BossService'
+import { taskEvents } from '@/services/events/taskEvents'
+import { getAttendanceRepository } from './useAttendanceCalendar'
 import { TaskService, type TaskItem } from '@/services/task/TaskService'
 import { useAuthStore } from '@/stores/auth'
 
@@ -20,6 +23,16 @@ function getTaskService(): TaskService {
 function getBossService(): BossService {
   if (bossService === null) bossService = new BossService(new FirestoreBossRepository())
   return bossService
+}
+
+let recorder: AttendanceRecorder | null = null
+
+/** 출석 기록기(구독자)를 한 번만 등록 */
+function ensureAttendanceRecorder(): void {
+  if (recorder === null) {
+    recorder = new AttendanceRecorder(getAttendanceRepository(), taskEvents)
+    recorder.start()
+  }
 }
 
 /** 테스트에서 다른 서비스를 끼워 넣기 위한 함수 */
@@ -75,7 +88,23 @@ export function useTaskBoard() {
     items.value = nextItems
   }
 
+  /**
+   * [Observer] 보드가 바뀌었음을 알린다 (저장 성공 후).
+   * 이 composable 은 누가 듣는지 모른다 — 지금은 출석 기록기가 듣고 있다.
+   * 구독자 오류는 숙제 체크 자체를 실패로 만들지 않는다.
+   */
+  function notifyChanged(character: Character) {
+    const uid = auth.user?.uid
+    if (!uid) return
+    void taskEvents
+      .emit('board:changed', { uid, character, items: items.value, at: new Date() })
+      .then((errors) => {
+        if (errors.length > 0) console.error('[출석 기록 실패]', errors)
+      })
+  }
+
   async function load(character: Character) {
+    ensureAttendanceRecorder()
     current = character
     status.value = 'loading'
     loadError.value = ''
@@ -99,6 +128,7 @@ export function useTaskBoard() {
 
     const updated = await getTaskService().apply(requireUid(), character.id, item, action, childId)
     items.value = items.value.map((i) => (i.definition.id === taskId ? updated : i))
+    notifyChanged(character)
   }
 
   // ── 주간 보스 목록 관리: 저장 성공 후 보드를 다시 불러와 화면과 저장 데이터를 일치시킨다 ──
@@ -107,6 +137,7 @@ export function useTaskBoard() {
     const character = requireCharacter()
     await getBossService().add(requireUid(), character.id, bosses.value, input)
     await fetchAll(character)
+    notifyChanged(character)
   }
 
   async function updateBoss(id: string, input: NewBoss) {
@@ -121,6 +152,7 @@ export function useTaskBoard() {
     const character = requireCharacter()
     await getBossService().remove(requireUid(), character.id, id)
     await fetchAll(character)
+    notifyChanged(character)
   }
 
   async function moveBoss(id: string, direction: 'up' | 'down') {
