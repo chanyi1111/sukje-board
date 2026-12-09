@@ -17,6 +17,7 @@
 | 주간 보스 | 캐릭터마다 보스 이름 + 난이도 등록 (최대 12개, 같은 보스 난이도 중복 불가), 순서 변경, 보스별 체크 |
 | 출석부 | 숙제를 체크하면 자동으로 출석 도장 (트릭컬은 하루 단위, 메이플은 주 단위), 연속 완료 표시 |
 | 게임별 테마 | 메이플 주황, 트릭컬 초록 포인트 색 |
+| 메이플 캐릭터 정보 | 캐릭터 이름(게임 닉네임)으로 Nexon Open API 조회 → 이미지·월드·길드·직업·레벨·유니온·전투력·기준일 카드 |
 
 ### 서비스 규칙
 
@@ -45,6 +46,9 @@ VITE_FIREBASE_PROJECT_ID=
 VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
+
+# Nexon Open API 키 — VITE_ 를 붙이지 않는다 (브라우저 번들에 들어가지 않고 개발 서버 프록시에서만 사용)
+NEXON_API_KEY=
 ```
 
 | 명령 | 설명 |
@@ -114,12 +118,23 @@ server {
     root /var/www/sukje-board;
     index index.html;
 
+    # Nexon Open API 프록시: 키는 서버 설정에만 두고 브라우저에는 노출하지 않음
+    location /nexon/ {
+        proxy_pass https://open.api.nexon.com/;
+        proxy_set_header Host open.api.nexon.com;
+        proxy_set_header x-nxopen-api-key "<Nexon API 키>";
+        proxy_ssl_server_name on;
+    }
+
     # Vue Router 주소(/characters/...)에서 새로고침해도 404가 나지 않도록 index.html 로 넘김
     location / {
         try_files $uri $uri/ /index.html;
     }
 }
 ```
+
+Nexon Open API 호출 경로: 브라우저 `/nexon/...` → (개발: Vite `server.proxy` / 배포: nginx) → `https://open.api.nexon.com/...`
+응답은 브라우저에 1시간 캐시하여 호출 횟수를 줄입니다.
 
 SSH 키·비밀번호, 테스트 계정 정보는 저장소에 넣지 않고 LMS 제출란에 작성합니다.
 
@@ -149,6 +164,8 @@ src/
 | State | 숙제 상태(미완료·진행중·완료·잠김)별 허용 동작 | `src/domain/task/TaskState.ts` |
 | Composite | 주간 보스 묶음 ↔ 보스별 하위 숙제 | `src/domain/task/Task.ts` (`GroupTask`) |
 | Observer | 숙제 변경 → 출석 자동 기록 → 달력 갱신 | `src/domain/events/EventBus.ts`, `src/services/attendance/AttendanceRecorder.ts` |
+
+※ Adapter 는 Nexon API 응답 → `MapleProfile` 변환(`src/infrastructure/nexon/nexonAdapter.ts`)에도 같은 방식으로 적용했습니다.
 
 ## 테스트와 CI
 
