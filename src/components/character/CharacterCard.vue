@@ -60,7 +60,7 @@ async function confirmDelete() {
 </script>
 
 <template>
-  <li class="character-card">
+  <li class="character-card" :class="`theme-${character.gameId}`">
     <form v-if="editing" class="row" novalidate @submit.prevent="saveEdit">
       <input
         ref="inputRef"
@@ -103,6 +103,7 @@ async function confirmDelete() {
   padding: 12px 16px;
   background: #fff;
   border: 1px solid #e3e6ef;
+  border-left: 4px solid var(--accent);
   border-radius: 10px;
 }
 .row {
@@ -120,7 +121,7 @@ async function confirmDelete() {
   text-decoration: none;
 }
 .name:hover {
-  color: #3b4cca;
+  color: var(--accent-strong);
 }
 .go {
   margin-left: 6px;

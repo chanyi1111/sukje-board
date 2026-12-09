@@ -119,8 +119,8 @@ function submitValue() {
   border-radius: 10px;
 }
 .task-row.state-done {
-  background: #f3f8f4;
-  border-color: #cfe6d5;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 .main {
   display: flex;
@@ -138,13 +138,14 @@ function submitValue() {
 .check input {
   width: 18px;
   height: 18px;
+  accent-color: var(--accent);
 }
 .name {
   flex: 1;
   font-weight: 600;
 }
 .state-done .name {
-  color: #4b6b55;
+  color: var(--accent-strong);
 }
 .counter,
 .value {
@@ -159,6 +160,11 @@ function submitValue() {
   border: 1px solid #d0d4e0;
   border-radius: 6px;
   background: #fff;
+}
+.counter button:not(:disabled):hover,
+.value button:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
 }
 .counter button.ghost {
   font-size: 0.8rem;
@@ -184,12 +190,12 @@ function submitValue() {
   font-size: 0.75rem;
 }
 .state-in-progress .badge {
-  background: #e8ebfa;
-  color: #3b4cca;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 .state-done .badge {
-  background: #dcefe1;
-  color: #2f7a45;
+  background: var(--accent);
+  color: #fff;
 }
 .state-locked .badge {
   background: #fdecec;
@@ -204,11 +210,11 @@ function submitValue() {
 }
 .fill {
   height: 100%;
-  background: #3b4cca;
+  background: var(--accent);
   transition: width 0.2s;
 }
 .state-done .fill {
-  background: #2f7a45;
+  background: var(--accent-strong);
 }
 .row-error {
   margin: 8px 0 0;

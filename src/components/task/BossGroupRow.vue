@@ -212,8 +212,8 @@ function difficultyClass(d: BossDifficulty) {
   border-radius: 10px;
 }
 .boss-group.state-done {
-  background: #f3f8f4;
-  border-color: #cfe6d5;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 .header {
   display: flex;
@@ -235,12 +235,12 @@ function difficultyClass(d: BossDifficulty) {
   font-size: 0.75rem;
 }
 .state-in-progress .badge {
-  background: #e8ebfa;
-  color: #3b4cca;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 .state-done .badge {
-  background: #dcefe1;
-  color: #2f7a45;
+  background: var(--accent);
+  color: #fff;
 }
 .state-locked .badge {
   background: #fdecec;
@@ -254,9 +254,13 @@ button {
   font-size: 0.85rem;
 }
 button.primary {
-  border-color: #3b4cca;
-  background: #3b4cca;
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
+}
+button.manage {
+  border-color: var(--accent-border);
+  color: var(--accent-strong);
 }
 button.danger {
   border-color: #b42318;
@@ -272,11 +276,11 @@ button.danger {
 }
 .fill {
   height: 100%;
-  background: #3b4cca;
+  background: var(--accent);
   transition: width 0.2s;
 }
 .state-done .fill {
-  background: #2f7a45;
+  background: var(--accent-strong);
 }
 .empty {
   margin: 4px 0 8px;
@@ -308,6 +312,7 @@ button.danger {
 .check input {
   width: 16px;
   height: 16px;
+  accent-color: var(--accent);
 }
 .diff {
   min-width: 52px;
