@@ -3,6 +3,7 @@ import { computed, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import AttendanceCalendar from '@/components/attendance/AttendanceCalendar.vue'
+import MapleProfileCard from '@/components/maple/MapleProfileCard.vue'
 import BossGroupRow from '@/components/task/BossGroupRow.vue'
 import TaskRow from '@/components/task/TaskRow.vue'
 import { useTaskBoard } from '@/composables/useTaskBoard'
@@ -76,6 +77,9 @@ function toggleChildFor(taskId: string) {
           완료 <strong>{{ board.completedCount.value }}</strong> / {{ board.items.value.length }}
         </p>
       </header>
+
+      <!-- 메이플 캐릭터만: Nexon Open API 캐릭터 정보 (캐릭터 이름 = 게임 닉네임) -->
+      <MapleProfileCard v-if="character.gameId === 'maplestory'" :character-name="character.name" />
 
       <p v-if="board.status.value === 'loading'" class="state">숙제를 불러오는 중…</p>
       <div v-else-if="board.status.value === 'error'" class="state error" role="alert">
