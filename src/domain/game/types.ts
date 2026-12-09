@@ -28,5 +28,7 @@ export interface TaskDefinition {
 export interface GameDefinition {
   id: GameId
   name: string
+  /** 출석부 단위: 일일 숙제 기준(daily) / 주간 숙제 기준(weekly) */
+  attendance: 'daily' | 'weekly'
   tasks: readonly TaskDefinition[]
 }

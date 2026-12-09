@@ -8,6 +8,7 @@ import type { GameDefinition, GameId } from './types'
 const MAPLESTORY: GameDefinition = {
   id: 'maplestory',
   name: '메이플스토리',
+  attendance: 'weekly', // 주간 숙제만 있으므로 출석부도 주 단위
   tasks: [
     {
       id: 'weekly-boss',
@@ -36,6 +37,7 @@ const TRICKCAL_WEEKLY = { type: 'weekly', dayOfWeek: 1, hour: 4 } as const // �
 const TRICKCAL: GameDefinition = {
   id: 'trickcal',
   name: '트릭컬 리바이브',
+  attendance: 'daily', // 일일 숙제(매일 04:00) 기준으로 출석
   tasks: [
     { id: 'theme-dungeon', name: '테마던전', kind: 'count', max: 20, reset: TRICKCAL_DAILY },
     { id: 'big-candy', name: '왕사탕 10충 (장비)', kind: 'count', max: 10, reset: TRICKCAL_DAILY },

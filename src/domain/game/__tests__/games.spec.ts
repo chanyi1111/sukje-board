@@ -38,6 +38,11 @@ describe('게임 정의 데이터', () => {
     expect(theme?.max).toBe(20)
   })
 
+  it('출석 단위: 메이플은 주간, 트릭컬은 일일', () => {
+    expect(getGame('maplestory').attendance).toBe('weekly')
+    expect(getGame('trickcal').attendance).toBe('daily')
+  })
+
   it('isGameId 는 지원하는 게임만 true', () => {
     expect(isGameId('maplestory')).toBe(true)
     expect(isGameId('trickcal')).toBe(true)
