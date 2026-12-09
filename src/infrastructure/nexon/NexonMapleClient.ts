@@ -34,6 +34,14 @@ async function getJson<T>(path: string): Promise<T> {
   if (!res.ok) {
     throw new MapleProfileError('캐릭터 정보를 불러오지 못했습니다.', 'unavailable')
   }
+  // 프록시 설정이 없으면 서버가 JSON 대신 웹페이지(index.html)를 돌려준다
+  const type = res.headers.get('content-type') ?? ''
+  if (!type.includes('application/json')) {
+    throw new MapleProfileError(
+      '캐릭터 정보 서버 연결 설정을 확인해주세요. (/nexon 프록시)',
+      'unavailable',
+    )
+  }
   return (await res.json()) as T
 }
 
